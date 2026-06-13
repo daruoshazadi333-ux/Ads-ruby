@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>روبی مارکت | روبیکا</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Tahoma', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 40%, #ff6b6b 100%);
+            min-height: 100vh;
+            padding: 0;
+        }
+
+        /* نوار معمولی (دیگر sticky نیست) */
+        .navbar {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(16px);
+            padding: 0.8rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #ffe6b0);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo span {
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-links button {
+            background: rgba(255,255,255,0.25);
+            border: 1px solid rgba(255,255,255,0.4);
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            backdrop-filter: blur(4px);
+        }
+
+        .nav-links button:hover {
+            background: #ff8c42;
+            transform: scale(1.02);
+            border-color: #ff8c42;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* دکمه‌های شیشه‌ای */
+        .btn-glass {
+            display: inline-block;
+            background: rgba(255,255,255,0.25);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            color: white;
+            text-decoration: none;
+            padding: 10px 24px;
+            border-radius: 3rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .btn-glass:hover {
+            background: #ff8c42;
+            transform: scale(1.02);
+            border-color: #ff8c42;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .id-badge {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 1rem;
+            border-radius: 2rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            display: inline-block;
+            margin: 0.5rem 0;
+            direction: ltr;
+            color: #ffe6b0;
+        }
+
+        .price-glass {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffd966;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        hr {
+            margin: 1rem 0;
+            border: none;
+            height: 1px;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        /* صفحه بات‌ها و کانال - شیشه‌ای */
+        .bots-glass {
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .bots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1.2rem;
+            margin: 1.5rem 0;
+        }
+
+        .bot-glass-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(8px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .bot-glass-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.25);
+            border-color: #ff8c42;
+        }
+
+        .bot-icon {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .bot-name {
+            font-size: 1rem;
+            font-weight: 800;
+            color: white;
+            margin: 0.3rem 0;
+        }
+
+        .bot-id {
+            background: rgba(0,0,0,0.3);
+            padding: 0.3rem 0.8rem;
+            border-radius: 2rem;
+            font-family: monospace;
+            font-size: 0.75rem;
+            display: inline-block;
+            margin: 0.5rem 0;
+            color: #ffd966;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .section-desc {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            margin-top: 1rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.7rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                flex-direction: column;
+                padding: 0.8rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="navbar">
+    <div class="logo">🌈 روبی مارکت <span>| روبیکا</span></div>
+    <div class="nav-links">
+        <button onclick="showPage('home')">خانه</button>
+        <button onclick="showPage('ads')">تبلیغات</button>
+        <button onclick="showPage('bots')">بات‌ها و کانال</button>
+        <button onclick="showPage('apps')">برنامه‌ها</button>
+        <button onclick="showPage('contact')">تماس</button>
+    </div>
+</div>
+
+<div class="container">
+    <!-- صفحه خانه -->
+    <div id="home" class="page active-page">
+        <div class="bots-glass">
+            <h2 class="section-title">✨ به روبی مارکت خوش آمدید</h2>
+            <p class="section-desc">تبلیغات ۱۵ هزار تومانی | برنامه‌های کمیاب و نایاب</p>
+            <div class="grid-2">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">📢</div>
+                    <h3 style="color:white; margin:0.5rem 0;">تبلیغات در روبیکا</h3>
+                    <button class="btn-glass" onclick="showPage('ads')">مشاهده تبلیغات</button>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem;">🎁</div>
+                    <h3 style="color:white; margin:0.5rem 0;">برنامه‌های نایاب</h3>
+                    <button class="btn-glass" onclick="showPage('apps')">خرید برنامه</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه تبلیغات -->
+    <div id="ads" class="page">
+        <div class="bots-glass">
+            <h2 class="section-title">📢 جایگاه تبلیغاتی ویژه</h2>
+            <div class="flex-between">
+                <span class="price-glass">۱۵,۰۰۰ تومان</span>
+                <span class="id-badge">هر جایگاه</span>
+            </div>
+            <hr>
+            <div class="flex-between">
+                <span style="color:white;">🆔 آیدی پشتیبان تبلیغات:</span>
+                <strong style="color:#ffd966; font-size: 1.1rem; background:rgba(0,0,0,0.3); padding:0.2rem 1rem; border-radius:2rem;">@admin10blue</strong>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="https://rubika.ir/@admin10blue" target="_blank" class="btn-glass">🚀 هماهنگی در روبیکا</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه بات‌ها و کانال -->
+    <div id="bots" class="page">
+        <div class="bots-glass">
+            <h2 class="section-title">🤖 تبلیغات در بات‌ها و کانال روبیکا</h2>
+            <p class="section-desc">✨ پربازدیدترین بات‌ها و کانال‌های گیمینگ ✨</p>
+            
+            <div class="bots-grid">
+                <div class="bot-glass-card">
+                    <div class="bot-icon">🤖💣</div>
+                    <div class="bot-name">بات بمب‌گذار</div>
+                    <div class="bot-id">@Bomber10Bot</div>
+                    <a href="https://rubika.ir/@Bomber10Bot" target="_blank" class="btn-glass" style="padding: 6px 16px; font-size: 0.75rem;">مشاهده در روبیکا</a>
+                </div>
+                
+                <div class="bot-glass-card">
+                    <div class="bot-icon">🤖🔫</div>
+                    <div class="bot-name">بات گراهام</div>
+                    <div class="bot-id">@GrahamBot</div>
+                    <a href="https://rubika.ir/@GrahamBot" target="_blank" class="btn-glass" style="padding: 6px 16px; font-size: 0.75rem;">مشاهده در روبیکا</a>
+                </div>
+                
+                <div class="bot-glass-card">
+                    <div class="bot-icon">📺🎮</div>
+                    <div class="bot-name">کانال گیمینگ</div>
+                    <div class="bot-id">@Gameing019</div>
+                    <a href="https://rubika.ir/@Gameing019" target="_blank" class="btn-glass" style="padding: 6px 16px; font-size: 0.75rem;">عضویت در کانال</a>
+                </div>
+            </div>
+            
+            <hr>
+            <p style="font-size: 0.8rem; text-align: center; color: #ffd966; background: rgba(0,0,0,0.2); padding: 0.6rem; border-radius: 2rem;">
+                🔹 برای تبلیغ در این بات‌ها و کانال با آیدی <strong style="color:#ffaa33;">@admin10blue</strong> هماهنگ کنید
+            </p>
+        </div>
+    </div>
+
+    <!-- صفحه برنامه‌های کمیاب -->
+    <div id="apps" class="page">
+        <div class="bots-glass">
+            <h2 class="section-title">📱 برنامه‌های کمیاب و نایاب</h2>
+            <div class="grid-2">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem;">🎮</div>
+                    <h3 style="color:white;">بسته گیمینگ</h3>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem;">🎨</div>
+                    <h3 style="color:white;">نرم‌افزار ادیت</h3>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem;">🔐</div>
+                    <h3 style="color:white;">برنامه امنیتی</h3>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem;">📡</div>
+                    <h3 style="color:white;">ابزار شبکه</h3>
+                </div>
+            </div>
+            <hr>
+            <div class="flex-between">
+                <span style="color:white;">🛍️ آیدی فروشنده برنامه‌ها:</span>
+                <strong style="color:#ffd966; background:rgba(0,0,0,0.3); padding:0.2rem 1rem; border-radius:2rem;">@AmirAmir016</strong>
+            </div>
+            <div style="margin-top: 1.5rem; text-align: center;">
+                <a href="https://rubika.ir/@AmirAmir016" target="_blank" class="btn-glass">🛒 خرید برنامه در روبیکا</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحه تماس -->
+    <div id="contact" class="page">
+        <div class="bots-glass">
+            <h2 class="section-title">📞 ارتباط با ما</h2>
+            <div class="grid-2">
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem;">📢</div>
+                    <h3 style="color:white;">تبلیغات</h3>
+                    <div class="id-badge">@admin10blue</div>
+                    <a href="https://rubika.ir/@admin10blue" target="_blank" class="btn-glass" style="margin-top: 0.5rem;">ارسال پیام</a>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem;">🛍️</div>
+                    <h3 style="color:white;">خرید برنامه</h3>
+                    <div class="id-badge">@AmirAmir016</div>
+                    <a href="https://rubika.ir/@AmirAmir016" target="_blank" class="btn-glass" style="margin-top: 0.5rem;">ارسال پیام</a>
+                </div>
+            </div>
+            <hr>
+            <p style="text-align: center; color:rgba(255,255,255,0.8); font-size:0.75rem;">
+                🤖 بات‌ها: @Bomber10Bot | @GrahamBot &nbsp;&nbsp; 📢 کانال: @Gameing019
+            </p>
+        </div>
+    </div>
+</div>
+
+<footer>
+    🟣 روبی مارکت | تمامی معاملات در پیامرسان روبیکا انجام می‌شود | قیمت تبلیغات ۱۵,۰۰۰ تومان
+</footer>
+
+<script>
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active-page');
+        });
+        document.getElementById(pageId).classList.add('active-page');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>
+</body>
+</html>
